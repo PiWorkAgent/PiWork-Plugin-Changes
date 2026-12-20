@@ -1,0 +1,27 @@
+{
+  "id": "com.pi.changes",
+  "name": "变更",
+  "description": "在右栏查看代码变更：Git 工作区的未提交改动，以及 AI 在本次对话里的改动（可逐个保留或撤销）。",
+  "version": "0.1.0",
+  "apiVersion": 15,
+  "engines": { "pi-desktop": ">=0.4.15" },
+  "backend": "./dist/backend.mjs",
+  "icon": "changes",
+  "permissions": ["workspace.changes", "workspace.git", "ai"],
+  "contributes": {
+    "panels": [
+      {
+        "id": "changes",
+        "title": "变更",
+        "icon": "changes",
+        "entry": "ui/index.html",
+        "multiInstance": false,
+        "scope": "global",
+        "keepAlive": "lru",
+        "region": "right",
+        "surfaceOnActivity": false,
+        "order": -99
+      }
+    ]
+  }
+}

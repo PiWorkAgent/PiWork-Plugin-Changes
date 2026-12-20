@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# vite build output — unanchored `ui/` would also swallow `src/ui/`.
+/ui/
+dist-packages/

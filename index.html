@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>变更</title>
+  </head>
+  <body>
+    <div id="root">
+      <div id="body">
+        <div id="main">
+          <header>
+            <label class="scope">
+              <select id="scope" aria-label="变更范围" data-tip="切换范围&#10;Git 变更：工作区里所有未提交的改动&#10;AI 变更：本次对话中 AI 尚未保留或撤销的改动">
+                <option value="git">Git 变更</option>
+                <option value="review">AI 变更</option>
+              </select>
+            </label>
+            <div id="branch-picker" hidden>
+              <button id="branch-toggle" type="button" aria-haspopup="menu" data-tip="切换分支">
+                <svg class="branch-icon" viewBox="0 0 16 16" aria-hidden="true">
+                  <circle cx="4.5" cy="3.5" r="1.6" /><circle cx="4.5" cy="12.5" r="1.6" /><circle cx="11.5" cy="5" r="1.6" />
+                  <path d="M4.5 5.1v5.8M11.5 6.6c0 2.6-2.2 3.4-7 4.3" />
+                </svg>
+                <span id="branch-name"></span>
+                <span id="branch-sync"></span>
+                <span class="caret-icon"></span>
+              </button>
+              <div id="branch-menu" role="menu" hidden>
+                <input id="branch-filter" type="text" placeholder="搜索或新建分支" autocomplete="off" spellcheck="false" />
+                <div id="branch-list"></div>
+              </div>
+            </div>
+            <span class="spacer"></span>
+            <button id="files-toggle" class="icon" type="button" aria-pressed="false" aria-label="侧边栏" data-tip="显示侧边栏：提交与变更文件">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="2" y="2.5" width="12" height="11" rx="2" />
+                <path d="M10 2.5v11" />
+              </svg>
+            </button>
+          </header>
+          <div id="summary" hidden>
+            <span id="summary-text"></span>
+            <span class="spacer"></span>
+            <button id="fold-all" class="ghost" type="button"></button>
+            <button id="undo-all" type="button" data-tip="撤销全部 AI 改动：文件恢复到改动之前，AI 新建的文件会被删除">全部撤销</button>
+            <button id="keep-all" class="primary" type="button" data-tip="保留全部 AI 改动，之后的改动从这里重新开始审阅">全部保留</button>
+          </div>
+          <div id="list"></div>
+        </div>
+        <aside id="files-side" hidden>
+          <div id="side-spacer"></div>
+          <div id="side-commit" hidden>
+            <div id="side-message-row" class="side-row">
+              <div class="message-box">
+                <textarea id="commit-message" rows="1" placeholder="提交信息" aria-label="提交信息" data-tip="提交信息，可以写多行；⌘/Ctrl+Enter 执行" autocomplete="off" spellcheck="false"></textarea>
+                <button id="ai-message" class="icon" type="button" aria-label="用 AI 生成提交信息">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 1.5l1.3 3.7L12 6.5 8.3 7.8 7 11.5 5.7 7.8 2 6.5l3.7-1.3zM12.5 10l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="side-action-row" class="side-row">
+              <div id="git-actions" class="split" hidden>
+                <button id="git-run" class="primary" type="button">提交</button>
+                <button id="git-menu-toggle" class="primary caret" type="button" aria-haspopup="menu" aria-label="选择操作" data-tip="切换操作：提交、推送、拉取或同步">
+                  <span class="caret-icon"></span>
+                </button>
+                <div id="git-menu" role="menu" hidden>
+                  <button type="button" role="menuitemradio" data-action="commit" data-tip="暂存全部变更（含新文件）并提交">提交<span class="check"></span></button>
+                  <button type="button" role="menuitemradio" data-action="commitPush" data-tip="先提交，成功后再推送">提交并推送<span class="check"></span></button>
+                  <div class="menu-sep" role="separator"></div>
+                  <button type="button" role="menuitemradio" data-action="push" data-tip="把当前分支推送到远端，不会强制推送">推送<span class="check"></span></button>
+                  <button type="button" role="menuitemradio" data-action="pull" data-tip="从跟踪的远端分支拉取新提交；只做快进，不会自动合并">拉取<span class="check"></span></button>
+                  <button type="button" role="menuitemradio" data-action="sync" data-tip="先拉取（只快进），再推送本地的新提交">同步<span class="check"></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="side-head">
+            <span id="side-title">变更文件</span>
+            <button id="drawer-close" class="icon" type="button" aria-label="关闭" data-tip="关闭（Esc）">×</button>
+          </div>
+          <div id="file-tree" role="tree"></div>
+        </aside>
+      </div>
+      <footer><span id="status"></span></footer>
+    </div>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
